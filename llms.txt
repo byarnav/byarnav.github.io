@@ -1,0 +1,18 @@
+# byArnav
+
+> byArnav is an independent software studio run by Arnav. It makes native apps in Swift for Apple platforms, with no accounts and no tracking. Its product is Vow, a Mac app that turns off the internet for a set time.
+
+## Products
+
+- [Vow](https://vow.byarnav.com/): a Mac app that turns off every network connection (Wi-Fi, Ethernet, VPN, USB adapters, iPhone hotspot) for 5 minutes to 24 hours. The internet stays off until the timer ends, even after you quit the app or restart the Mac. $9.99 USD one-time purchase (introductory price), 3 free sessions, 14-day money-back guarantee. Requires macOS 26 or later on Apple Silicon. No account, no analytics, no tracking.
+
+## More
+
+- [Vow in detail (llms.txt)](https://vow.byarnav.com/llms.txt)
+- [How to block the internet on a Mac](https://vow.byarnav.com/block-internet-on-mac/)
+- [How to block websites on a Mac](https://vow.byarnav.com/block-websites-on-mac/)
+
+## Contact
+
+- Email: support@byarnav.com
+- GitHub: https://github.com/byarnav
