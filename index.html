@@ -9,19 +9,19 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>byArnav: Native Mac and iPhone Apps, Maker of Vow</title>
-<meta name="description" content="byArnav is an independent software studio making native Apple apps in Swift. Its Mac app Vow turns off the internet for a set time so you can focus.">
+<title>byArnav: Native Mac and iPhone Apps — Vow &amp; DeckPost</title>
+<meta name="description" content="byArnav is an independent software studio making native Apple apps in Swift: Vow (offline focus timer) and DeckPost (PDF to images &amp; Instagram carousels).">
 <meta name="google-site-verification" content="uiCEKKXuKc6M84PKTc6qReKIY-w3dkLGckJG_mlephA">
 <link rel="canonical" href="https://byarnav.com/">
 <link rel="me" href="https://iosdev.space/@byarnav">
 <meta property="og:site_name" content="byArnav">
-<meta property="og:title" content="byArnav: Native Mac and iPhone Apps, Maker of Vow">
-<meta property="og:description" content="byArnav is an independent software studio making native Apple apps in Swift. Its Mac app Vow turns off the internet for a set time so you can focus.">
+<meta property="og:title" content="byArnav: Native Mac and iPhone Apps — Vow &amp; DeckPost">
+<meta property="og:description" content="byArnav is an independent software studio making native Apple apps in Swift: Vow (offline focus timer) and DeckPost (PDF to images &amp; Instagram carousels).">
 <meta property="og:url" content="https://byarnav.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="byArnav: Native Mac and iPhone Apps, Maker of Vow">
-<meta name="twitter:description" content="byArnav is an independent software studio making native Apple apps in Swift. Its Mac app Vow turns off the internet for a set time so you can focus.">
+<meta name="twitter:title" content="byArnav: Native Mac and iPhone Apps — Vow &amp; DeckPost">
+<meta name="twitter:description" content="byArnav is an independent software studio making native Apple apps in Swift: Vow (offline focus timer) and DeckPost (PDF to images &amp; Instagram carousels).">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,9 +33,9 @@
       "url": "https://byarnav.com/",
       "logo": {"@type": "ImageObject", "url": "https://byarnav.com/logo.png", "width": 512, "height": 512},
       "image": "https://byarnav.com/logo.png",
-      "description": "byArnav is an independent software studio run by Arnav. It makes native apps in Swift for Apple platforms, with no accounts and no tracking.",
+      "description": "byArnav is an independent software studio run by Arnav Attri. It makes native apps in Swift for Apple platforms, with no accounts and no tracking.",
       "email": "support@byarnav.com",
-      "founder": {"@type": "Person", "@id": "https://byarnav.com/#arnav", "name": "Arnav"},
+      "founder": {"@type": "Person", "@id": "https://byarnav.com/#arnav", "name": "Arnav Attri", "alternateName": "Arnav", "url": "https://byarnav.com/"},
       "sameAs": [
         "https://github.com/byarnav",
         "https://x.com/byarnavapps",
@@ -43,7 +43,10 @@
         "https://www.linkedin.com/in/byarnavapps/",
         "https://iosdev.space/@byarnav"
       ],
-      "owns": {"@id": "https://vow.byarnav.com/#app"}
+      "owns": [
+        {"@id": "https://vow.byarnav.com/#app"},
+        {"@id": "https://deckpost.byarnav.com/#app"}
+      ]
     },
     {
       "@type": "WebSite",
@@ -61,6 +64,21 @@
       "operatingSystem": "macOS 26 or later (Apple Silicon)",
       "description": "Vow is a Mac app that turns off every network connection on the Mac for a set time, from 5 minutes to 24 hours.",
       "offers": {"@type": "Offer", "price": "9.99", "priceCurrency": "USD"},
+      "publisher": {"@id": "https://byarnav.com/#organization"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://deckpost.byarnav.com/#app",
+      "name": "DeckPost: PDF to Images",
+      "alternateName": "DeckPost",
+      "url": "https://deckpost.byarnav.com/",
+      "downloadUrl": "https://apps.apple.com/us/app/deckpost-pdf-to-images/id6835898469?mt=12",
+      "sameAs": ["https://apps.apple.com/us/app/deckpost-pdf-to-images/id6835898469?mt=12"],
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "macOS 14 or later (Apple Silicon and Intel)",
+      "description": "DeckPost is an offline Mac app that turns PDF pages into JPG, PNG, HEIC or TIFF images and turns PDF slide decks into branded Instagram carousels and Stories.",
+      "offers": {"@type": "Offer", "price": "4.99", "priceCurrency": "USD", "url": "https://apps.apple.com/us/app/deckpost-pdf-to-images/id6835898469?mt=12"},
+      "author": {"@id": "https://byarnav.com/#arnav"},
       "publisher": {"@id": "https://byarnav.com/#organization"}
     }
   ]
@@ -113,6 +131,34 @@ footer{margin-top:3rem;padding-top:1rem;padding-bottom:2rem;border-top:1px solid
 <li><a href="https://vow.byarnav.com/freedom-alternative/">Vow vs Freedom</a></li>
 <li><a href="https://vow.byarnav.com/selfcontrol-alternative/">Vow vs SelfControl</a></li>
 <li><a href="https://vow.byarnav.com/cold-turkey-alternative/">Vow vs Cold Turkey</a></li>
+</ul>
+</section>
+
+<section>
+<h2>App 2 — DeckPost: PDF to images and Instagram carousels on Mac</h2>
+<p>DeckPost is a native Mac app that converts PDF pages into JPG, PNG, HEIC or TIFF images at 150, 300 or 600 DPI, and turns PDF slide decks (from Keynote, PowerPoint, Canva, Google Slides or Figma) into branded Instagram carousels and Stories. Everything runs offline on the Mac using Apple's PDFKit and Core Graphics.</p>
+<p>It includes unlimited per-client brand kits (logo, auto-picked colours and @handle), flowing backgrounds across slides, slide numbers, a Swipe cue, a Follow/Save end card, smart gap-aware slicing for tall pages, batch conversion, long images, grid sheets, embedded picture extraction, Finder right-click Quick Action and Apple Shortcuts.</p>
+<ul>
+<li>$4.99 USD one-time purchase (launch price), no subscription, no in-app purchases.</li>
+<li>Requires macOS 14 (Sonoma) or later on Apple Silicon and Intel (Universal).</li>
+<li>Works fully offline. No account, no networking code, no analytics, no tracking.</li>
+<li>Sold on the Mac App Store.</li>
+</ul>
+<p><a href="https://deckpost.byarnav.com/">DeckPost website</a> · <a href="https://apps.apple.com/us/app/deckpost-pdf-to-images/id6835898469?mt=12" target="_blank" rel="noopener">Download on the Mac App Store</a></p>
+
+<h3>Guides</h3>
+<ul>
+<li><a href="https://deckpost.byarnav.com/pdf-to-instagram-carousel/">Turn a PDF into an Instagram carousel on Mac</a></li>
+<li><a href="https://deckpost.byarnav.com/pdf-to-jpg-mac/">Convert a PDF to JPG on Mac (all pages, offline)</a></li>
+<li><a href="https://deckpost.byarnav.com/preview-export-all-pages/">Export all PDF pages from Mac Preview</a></li>
+<li><a href="https://deckpost.byarnav.com/powerpoint-keynote-to-instagram-carousel/">PowerPoint, Keynote or Canva to Instagram carousel</a></li>
+<li><a href="https://deckpost.byarnav.com/instagram-carousels-for-clients/">Instagram carousels for clients (brand kits)</a></li>
+</ul>
+
+<h3>Comparisons</h3>
+<ul>
+<li><a href="https://deckpost.byarnav.com/canva-alternative-pdf-carousel/">DeckPost vs Canva for PDF carousels</a></li>
+<li><a href="https://deckpost.byarnav.com/ilovepdf-smallpdf-alternative-mac/">Offline Mac alternative to iLovePDF and Smallpdf</a></li>
 </ul>
 </section>
 

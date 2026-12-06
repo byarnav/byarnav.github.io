@@ -1,10 +1,11 @@
 # byArnav
 
-> byArnav is an independent software studio run by Arnav. It makes native apps in Swift for Apple platforms, with no accounts and no tracking. Its product is Vow, a Mac app that turns off the internet for a set time.
+> byArnav is an independent software studio run by Arnav Attri. It makes native apps in Swift for Apple platforms, with no accounts and no tracking. Its Mac apps are Vow (offline focus timer) and DeckPost (PDF to images and Instagram carousels).
 
 ## Products
 
 - [Vow](https://vow.byarnav.com/): a Mac app that turns off every network connection (Wi-Fi, Ethernet, VPN, USB adapters, iPhone hotspot) for 5 minutes to 24 hours. The internet stays off until the timer ends, even after you quit the app or restart the Mac. $9.99 USD one-time purchase (introductory price), 3 free sessions, 14-day money-back guarantee. Requires macOS 26 or later on Apple Silicon. No account, no analytics, no tracking.
+- [DeckPost](https://deckpost.byarnav.com/) ([Mac App Store](https://apps.apple.com/us/app/deckpost-pdf-to-images/id6835898469?mt=12)): a native Mac app that converts PDF pages into JPG, PNG, HEIC or TIFF images (150, 300 or 600 DPI) and turns PDF slide decks into branded Instagram carousels and Stories with per-client brand kits, flowing backgrounds, slide numbers, batch conversion, Finder Quick Action and Apple Shortcuts. $4.99 USD one-time purchase (launch price), no subscription. Requires macOS 14 or later (Apple Silicon and Intel). Works fully offline with no networking code, no account and no tracking.
 
 ## Writing
 
@@ -15,6 +16,11 @@
 - [Vow in detail (llms.txt)](https://vow.byarnav.com/llms.txt)
 - [How to block the internet on a Mac](https://vow.byarnav.com/block-internet-on-mac/)
 - [How to block websites on a Mac](https://vow.byarnav.com/block-websites-on-mac/)
+- [DeckPost in detail (llms.txt)](https://deckpost.byarnav.com/llms.txt)
+- [DeckPost full guides & FAQ (llms-full.txt)](https://deckpost.byarnav.com/llms-full.txt)
+- [PDF to Instagram carousel on Mac](https://deckpost.byarnav.com/pdf-to-instagram-carousel/)
+- [Convert PDF to JPG on Mac](https://deckpost.byarnav.com/pdf-to-jpg-mac/)
+- [iLovePDF and Smallpdf alternative for Mac](https://deckpost.byarnav.com/ilovepdf-smallpdf-alternative-mac/)
 
 ## Contact
 
