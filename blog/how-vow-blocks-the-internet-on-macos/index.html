@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>How Vow Blocks the Internet on macOS Without Breaking Localhost</title>
+<meta name="description" content="How Vow turns off Wi-Fi, Ethernet, USB adapters and VPNs on macOS 26 using an SMAppService daemon, dynamic interface discovery and fail-open recovery.">
+<link rel="canonical" href="https://byarnav.com/blog/how-vow-blocks-the-internet-on-macos/">
+<meta property="og:site_name" content="byArnav">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Vow Blocks the Internet on macOS Without Breaking Localhost">
+<meta property="og:description" content="How Vow turns off Wi-Fi, Ethernet, USB adapters and VPNs on macOS 26 using an SMAppService daemon, dynamic interface discovery and fail-open recovery.">
+<meta property="og:url" content="https://byarnav.com/blog/how-vow-blocks-the-internet-on-macos/">
+<meta property="article:published_time" content="2026-12-06">
+<meta property="article:author" content="Arnav">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How Vow Blocks the Internet on macOS Without Breaking Localhost">
+<meta name="twitter:description" content="How Vow turns off Wi-Fi, Ethernet, USB adapters and VPNs on macOS 26 using an SMAppService daemon, dynamic interface discovery and fail-open recovery.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "byArnav",
+          "item": "https://byarnav.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "How Vow Blocks the Internet on macOS Without Breaking Localhost",
+          "item": "https://byarnav.com/blog/how-vow-blocks-the-internet-on-macos/"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://byarnav.com/blog/how-vow-blocks-the-internet-on-macos/#post",
+      "headline": "How Vow Blocks the Internet on macOS Without Breaking Localhost",
+      "description": "How Vow turns off Wi-Fi, Ethernet, USB adapters and VPNs on macOS 26 using an SMAppService daemon, dynamic interface discovery and fail-open recovery.",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://byarnav.com/blog/how-vow-blocks-the-internet-on-macos/",
+      "author": {
+        "@type": "Person",
+        "@id": "https://byarnav.com/#arnav",
+        "name": "Arnav",
+        "url": "https://byarnav.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://byarnav.com/#organization",
+        "name": "byArnav",
+        "url": "https://byarnav.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://byarnav.com/logo.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "about": {
+        "@id": "https://vow.byarnav.com/#app"
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--mute:#555;--link:#0b57d0;--rule:#d8d8dc;--code-bg:#f4f4f6}
+@media(prefers-color-scheme:dark){:root{--bg:#111113;--fg:#ececee;--mute:#a8a8ae;--link:#8ab4f8;--rule:#38383d;--code-bg:#1c1c20}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.68 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+header,main,footer{max-width:640px;margin:0 auto;padding:0 20px}
+header{padding-top:24px;padding-bottom:8px;font-size:.95rem;color:var(--mute)}
+header a{color:var(--fg);font-weight:600;text-decoration:none}
+header a:hover{text-decoration:underline}
+h1{font-size:1.85rem;line-height:1.22;margin:1.25rem 0 .5rem;letter-spacing:-0.015em}
+h2{font-size:1.3rem;line-height:1.3;margin:2.4rem 0 .75rem}
+p{margin:0 0 1.1rem}
+.meta{color:var(--mute);font-size:.92rem;margin-bottom:1.75rem}
+a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+ul,ol{padding-left:1.3rem;margin:0 0 1.15rem}
+li{margin:.35rem 0}
+code{font:14.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;background:var(--code-bg);padding:2px 5px;border-radius:4px}
+.box{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin:2rem 0}
+.box p:last-child{margin-bottom:0}
+footer{margin-top:3rem;padding-top:1rem;padding-bottom:2.25rem;border-top:1px solid var(--rule);color:var(--mute);font-size:.9rem}
+</style>
+</head>
+<body>
+<header><a href="/">byArnav</a> / Writing</header>
+<main>
+<article>
+<h1>How Vow Blocks the Internet on macOS Without Breaking Localhost</h1>
+<p class="meta">By Arnav · <time datetime="2026-12-06">December 6, 2026</time></p>
+
+<p>When I built <a href="https://vow.byarnav.com/">Vow</a>, the goal was narrow: turn off every internet connection on a Mac for a chosen duration (5 minutes to 24 hours), keep it off across app quits and restarts, and never break local development tools or leave a machine stuck offline.</p>
+
+<p>Most Mac focus tools work at the browser or domain level. That sounds simpler, until you try to rely on it yourself. Here is why Vow works at the macOS network service layer instead, and the specific engineering trade-offs that went into making it reliable on macOS 26.</p>
+
+<h2>1. Why Vow does not use browser extensions, /etc/hosts, or a local proxy</h2>
+
+<p>There are three common ways Mac blockers restrict access, and each has a flaw when the goal is full offline focus:</p>
+
+<ul>
+<li><strong>Browser extensions</strong> only see one browser. Opening Safari instead of Chrome, switching to a desktop app like Slack or Discord, or toggling the extension off ends the block immediately.</li>
+<li><strong>Editing <code>/etc/hosts</code></strong> requires maintaining a list of domains, misses apps that resolve over DNS-over-HTTPS or connect through a VPN, and leaves stale system entries behind if the app crashes.</li>
+<li><strong>Local VPNs and proxies</strong> filter traffic well, but they often collide with corporate VPNs, WireGuard tunnels, or custom developer DNS setups.</li>
+</ul>
+
+<p>Vow avoids all three. It never modifies <code>/etc/hosts</code>, DNS resolvers, or system proxies. Instead, it turns off the Mac&rsquo;s external network services and hardware interfaces directly, then restores them to their exact prior state when the timer expires. Because loopback (<code>lo0</code>) is never touched, local dev servers, Docker containers bound to <code>localhost</code>, local AI models like Ollama, and Bluetooth accessories keep working normally.</p>
+
+<h2>2. Splitting authority: UI app vs. SMAppService background daemon</h2>
+
+<p>If the visible macOS app owned the timer, quitting the app or rebooting the Mac would end the session. Vow therefore separates presentation from enforcement into two processes:</p>
+
+<ul>
+<li><strong>The SwiftUI app</strong> only displays the remaining time, manages schedules, and sends start requests. It never mutates network settings itself and has no cancel button that can clear an active timer immediately.</li>
+<li><strong>A privileged background daemon</strong> registered via <code>SMAppService.daemon</code> owns the authoritative timer, disables networking, enforces the lock, and restores connections when the session expires. Because launchd runs it at boot, a session continues normally after quitting Vow, logging out, or restarting the Mac.</li>
+</ul>
+
+<p>Communication from the app to the daemon runs over a privileged <code>NSXPCConnection</code> with narrow methods. Both sides pin each other&rsquo;s code identity before accepting messages using <code>setCodeSigningRequirement</code> with the bundle identifier and Apple Developer Team ID. If a build is unsigned or from another team, the boundary fails closed.</p>
+
+<p>To keep the UI responsive without contending on the daemon&rsquo;s internal lock, status reads are lock-free. The daemon publishes a read-only status snapshot bracketed by a monotonic generation counter (odd while a transaction is in flight, even once the final snapshot is committed). If the app reads an odd or mismatched generation, it treats the snapshot as busy instead of guessing that the Mac is idle.</p>
+
+<h2>3. Dynamic discovery instead of hardcoding en0</h2>
+
+<p>Hardcoding <code>en0</code> for Wi-Fi fails the moment someone plugs in a USB-C Ethernet dongle, connects an iPhone over USB tethering, or switches on a VPN tunnel.</p>
+
+<p>Instead, Vow discovers every network service, Wi-Fi hardware port, and active network interface dynamically at session start and on every enforcement pass. Loopback (<code>lo0</code>) is recorded in the snapshot for completeness and explicitly excluded from every disable or restore step.</p>
+
+<p>Two practical details mattered more than expected in real testing:</p>
+
+<ul>
+<li><strong>Event-driven re-locking:</strong> The daemon watches <code>SCDynamicStore</code> network state keys so that if a user turns Wi-Fi back on in Control Center or plugs in a new Ethernet adapter during a session, Vow detects the change right away and shuts it back down, backed up by a 5-second safety poll.</li>
+<li><strong>Locale-safe parsing:</strong> Apple&rsquo;s system network utilities localize their output strings on non-English macOS installations. Every subprocess therefore runs under an explicit <code>LC_ALL=C</code> and <code>LANG=C</code> environment, with strict structural parsing that treats truncated or malformed output as an error rather than an empty interface list.</li>
+</ul>
+
+<h2>4. Capture first, fail closed on valid sessions, fail open on corruption</h2>
+
+<p>The worst bug an offline blocker can have is stranding a user without internet after a crash or power loss. Vow prevents this with two strict rules:</p>
+
+<ol>
+<li><strong>Snapshot before mutation:</strong> Before disabling anything, the daemon reads the current enabled/disabled state of every network service, Wi-Fi power state, and administrative interface state, validates the output, and writes that snapshot durably to disk. If capture fails at any step, the session aborts before a single interface is changed.</li>
+<li><strong>Different failure modes for valid vs. corrupt state:</strong> While a valid, unexpired session exists, enforcement fails <em>closed</em>&mdash;any transient error is retried on the next tick. If the saved session record is ever damaged or unreadable, the daemon does the opposite: it writes a durable recovery marker first, quarantines the corrupt file, and fails <em>open</em> by turning every discovered service, Wi-Fi device, and non-loopback interface back on, retrying across reboots until every restoration command succeeds.</li>
+</ol>
+
+<p>When a normal session finishes (either at the scheduled end time or after the 15-minute cooldown from an early-unlock request), Vow restores every recorded service to its original state, turns back on any new interface that appeared mid-session, and only clears the session after restoration succeeds.</p>
+
+<h2>5. Why Vow is distributed directly instead of on the Mac App Store</h2>
+
+<p>The Mac App Store requires App Sandbox, which forbids system-level network service control and privileged <code>SMAppService</code> launch daemons. Distributing directly is the only supported path on macOS for this kind of utility.</p>
+
+<p>Vow is compiled natively in Swift for Apple Silicon (macOS 26 or later), signed with an Apple Developer ID, notarized by Apple, and updated via Sparkle. Sparkle runs only inside the UI app and is gated so updates never install during an active offline session. Because macOS enforces Lightweight Code Requirements (LWCR) on background daemons when binaries change, helper upgrades happen cleanly while idle with versioned XPC health checks.</p>
+
+<div class="box">
+<p><strong>Try Vow on your Mac:</strong> Vow includes 3 free sessions with no account and no tracking, then a $9.99 one-time purchase. Download it or read the full comparison on <a href="https://vow.byarnav.com/">vow.byarnav.com</a>, check <a href="https://vow.byarnav.com/block-internet-on-mac/">every way to block the internet on a Mac</a>, or see recent releases in the <a href="https://vow.byarnav.com/changelog/">Vow changelog</a>.</p>
+</div>
+</article>
+</main>
+<footer><a href="/">byArnav</a> · © 2026 byArnav · <a href="https://vow.byarnav.com/">Vow for Mac</a></footer>
+</body>
+</html>

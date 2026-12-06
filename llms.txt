@@ -6,6 +6,10 @@
 
 - [Vow](https://vow.byarnav.com/): a Mac app that turns off every network connection (Wi-Fi, Ethernet, VPN, USB adapters, iPhone hotspot) for 5 minutes to 24 hours. The internet stays off until the timer ends, even after you quit the app or restart the Mac. $9.99 USD one-time purchase (introductory price), 3 free sessions, 14-day money-back guarantee. Requires macOS 26 or later on Apple Silicon. No account, no analytics, no tracking.
 
+## Writing
+
+- [How Vow Blocks the Internet on macOS Without Breaking Localhost](https://byarnav.com/blog/how-vow-blocks-the-internet-on-macos/): engineering notes on Vow's SMAppService daemon, dynamic interface discovery, localhost preservation, and fail-open recovery on macOS 26
+
 ## More
 
 - [Vow in detail (llms.txt)](https://vow.byarnav.com/llms.txt)
